@@ -1,13 +1,1744 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduVerse University Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #102d5a;
+    --blue: #1769aa;
+    --gold: #f5b544;
+    --bg: #f4f7fb;
+}
+body { background:var(--bg); font-family:Arial,sans-serif; }
+.navbar { background:var(--navy); }
+.navbar-brand { font-weight:bold; }
+.nav-link { color:white!important; }
+.nav-link:hover { color:var(--gold)!important; }
+.hero {
+    background:linear-gradient(rgba(16,45,90,.85),rgba(16,45,90,.65)),
+    url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;background-position:center;color:white;
+    min-height:480px;display:flex;align-items:center;
+}
+.hero h1 { font-size:3rem;font-weight:bold; }
+.page { display:none;padding:50px 0; }
+.page.active { display:block; }
+.section-title { color:var(--navy);font-weight:bold; }
+.card,.stat { border:0;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.06); }
+.stat { padding:25px;background:white;height:100%; }
+.stat i { font-size:30px;color:var(--blue); }
+.stat h2 { color:var(--navy); }
+.btn-primary { background:var(--navy);border-color:var(--navy); }
+.btn-primary:hover { background:var(--blue); }
+.table th { background:var(--navy);color:white;white-space:nowrap; }
+footer { background:var(--navy);color:white;padding:35px 0; }
+footer a { color:white;text-decoration:none; }
+@media(max-width:768px) {
+    .hero h1 { font-size:2rem; }
+}
+</style>
 </head>
+
 <body>
-    <h2>hello world</h2>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi quod fugit aliquid error voluptas magni earum ipsum? Velit eum consequatur officia nisi, aliquam porro, in cum eveniet culpa a debitis?</p>
-    <h2>hello guys</h2>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+
+<a class="navbar-brand" href="#" onclick="showPage('home')">
+<i class="bi bi-mortarboard-fill"></i> EduVerse
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarMenu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('home')">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about')">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('departments')">Departments</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('admissions')">Admissions</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('faculty')">Faculty</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('events')">Events</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('contact')">Contact</a></li>
+
+<li class="nav-item" id="loginLink">
+<a class="nav-link" href="#" onclick="showPage('login')">Login</a>
+</li>
+
+<li class="nav-item" id="registerLink">
+<a class="nav-link" href="#" onclick="showPage('register')">Register</a>
+</li>
+
+<li class="nav-item dropdown d-none" id="studentMenu">
+<a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" id="studentMenuName">Student</a>
+<ul class="dropdown-menu dropdown-menu-end">
+<li><a class="dropdown-item" href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('profile')">Profile</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('attendance')">Attendance</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('results')">Results</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('timetable')">Timetable</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('fees')">Fees</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('library')">Library</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('notices')">Notices</a></li>
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+</ul>
+</li>
+
+<li class="nav-item dropdown d-none" id="adminMenu">
+<a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Admin Panel</a>
+<ul class="dropdown-menu dropdown-menu-end">
+<li><a class="dropdown-item" href="#" onclick="showPage('adminDashboard')">Admin Dashboard</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('adminStudents')">Manage Students</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('adminAdmissions')">Admissions</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('adminAttendance')">Manage Attendance</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('adminResults')">Manage Results</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('adminFees')">Manage Fees</a></li>
+<li><a class="dropdown-item" href="#" onclick="showPage('adminNotices')">Manage Notices</a></li>
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+</ul>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+
+<!-- HOME -->
+<section id="home" class="page active p-0">
+
+<div class="hero">
+<div class="container">
+<h1>Welcome to EduVerse University</h1>
+<p class="lead">Learn, Explore, Innovate and Build Your Future.</p>
+<button class="btn btn-warning btn-lg" onclick="showPage('register')">Apply Now</button>
+<button class="btn btn-outline-light btn-lg" onclick="showPage('about')">Explore</button>
+</div>
+</div>
+
+<div class="container py-5">
+<div class="row g-4 text-center">
+
+<div class="col-md-3"><div class="stat"><i class="bi bi-people"></i><h2>15,000+</h2><p>Students</p></div></div>
+<div class="col-md-3"><div class="stat"><i class="bi bi-person-workspace"></i><h2>500+</h2><p>Faculty</p></div></div>
+<div class="col-md-3"><div class="stat"><i class="bi bi-building"></i><h2>20+</h2><p>Departments</p></div></div>
+<div class="col-md-3"><div class="stat"><i class="bi bi-book"></i><h2>50+</h2><p>Programs</p></div></div>
+
+</div>
+
+<h2 class="section-title text-center mt-5 mb-4">Explore University</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="card p-4 h-100 text-center">
+<i class="bi bi-mortarboard fs-1 text-primary"></i>
+<h4>Education</h4><p>Explore our academic programs.</p>
+<button class="btn btn-primary" onclick="showPage('departments')">Departments</button>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-4 h-100 text-center">
+<i class="bi bi-person-plus fs-1 text-primary"></i>
+<h4>Admissions</h4><p>Join our university community.</p>
+<button class="btn btn-primary" onclick="showPage('register')">Apply</button>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-4 h-100 text-center">
+<i class="bi bi-calendar-event fs-1 text-primary"></i>
+<h4>Events</h4><p>Explore university activities.</p>
+<button class="btn btn-primary" onclick="showPage('events')">Events</button>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about" class="page">
+<div class="container">
+<h2 class="section-title text-center mb-4">About EduVerse</h2>
+<div class="card p-4">
+<h3>Our Introduction</h3>
+<p>EduVerse University is dedicated to quality education, research, innovation and professional development.</p>
+<h4>Our Mission</h4>
+<p>To educate students and develop knowledge, skills and professional values.</p>
+<h4>Our Vision</h4>
+<p>To become a leading institution in academic excellence and innovation.</p>
+<h4>Our Values</h4>
+<ul><li>Excellence</li><li>Integrity</li><li>Innovation</li><li>Respect</li></ul>
+</div>
+</div>
+</section>
+
+
+<!-- DEPARTMENTS -->
+<section id="departments" class="page">
+<div class="container">
+<h2 class="section-title text-center mb-4">Departments</h2>
+<div class="row g-4">
+
+<div class="col-md-4"><div class="card p-4"><h4>Computer Science</h4><p>Programming, computing and software technologies.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Software Engineering</h4><p>Software design, testing and development.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Artificial Intelligence</h4><p>AI, machine learning and intelligent systems.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Data Science</h4><p>Data analytics and visualization.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Business Administration</h4><p>Management, finance and business.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Electrical Engineering</h4><p>Electrical and electronic engineering.</p></div></div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ADMISSIONS -->
+<section id="admissions" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Admissions</h2>
+<div class="card p-4">
+<h4>Admission Process</h4>
+<ol>
+<li>Choose your program.</li>
+<li>Register your account.</li>
+<li>Submit your application.</li>
+<li>Wait for admin review.</li>
+<li>Admin approves or rejects your application.</li>
+<li>After approval, login to student portal.</li>
+</ol>
+<h4>Requirements</h4>
+<ul><li>Intermediate or equivalent education.</li><li>Academic documents.</li><li>Contact information.</li></ul>
+<button class="btn btn-primary" onclick="showPage('register')">Apply Now</button>
+</div>
+</div>
+</section>
+
+
+<!-- FACULTY -->
+<section id="faculty" class="page">
+<div class="container">
+<h2 class="section-title text-center mb-4">Our Faculty</h2>
+<div class="row g-4">
+<div class="col-md-4"><div class="card p-4 text-center"><h4>Dr. Ahmed Khan</h4><p>Computer Science</p></div></div>
+<div class="col-md-4"><div class="card p-4 text-center"><h4>Dr. Sara Ali</h4><p>Software Engineering</p></div></div>
+<div class="col-md-4"><div class="card p-4 text-center"><h4>Dr. Bilal Hassan</h4><p>Artificial Intelligence</p></div></div>
+</div>
+</div>
+</section>
+
+
+<!-- EVENTS -->
+<section id="events" class="page">
+<div class="container">
+<h2 class="section-title mb-4">University Events</h2>
+<div class="row g-4">
+<div class="col-md-4"><div class="card p-4"><h4>Tech Fest</h4><p>Technology and innovation showcase.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Sports Week</h4><p>Sports and competitions.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Career Fair</h4><p>Meet employers and explore careers.</p></div></div>
+</div>
+</div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Contact Us</h2>
+<div class="row g-4">
+<div class="col-md-6"><div class="card p-4">
+<h4>Contact Information</h4>
+<p>Islamabad, Pakistan</p>
+<p>info@eduverse.edu.pk</p>
+<p>+92 300 1234567</p>
+</div></div>
+<div class="col-md-6"><div class="card p-4">
+<form id="contactForm">
+<label class="form-label">Name</label><input class="form-control mb-3" required>
+<label class="form-label">Email</label><input type="email" class="form-control mb-3" required>
+<label class="form-label">Message</label><textarea class="form-control mb-3" required></textarea>
+<button class="btn btn-primary">Send</button>
+</form>
+</div></div>
+</div>
+</div>
+</section>
+
+
+<!-- REGISTRATION -->
+<section id="register" class="page">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-8">
+<div class="card p-4">
+
+<h2 class="section-title text-center">Student Registration</h2>
+<p class="text-center text-muted">Submit your admission application</p>
+
+<form id="registerForm">
+<div class="row">
+
+<div class="col-md-6 mb-3"><label class="form-label">Full Name</label><input id="regName" class="form-control" required></div>
+<div class="col-md-6 mb-3"><label class="form-label">Father's Name</label><input id="regFather" class="form-control" required></div>
+<div class="col-md-6 mb-3"><label class="form-label">Email</label><input id="regEmail" type="email" class="form-control" required></div>
+<div class="col-md-6 mb-3"><label class="form-label">Phone</label><input id="regPhone" class="form-control" required></div>
+<div class="col-md-6 mb-3"><label class="form-label">Date of Birth</label><input id="regDOB" type="date" class="form-control" required></div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Gender</label>
+<select id="regGender" class="form-select" required>
+<option value="">Select</option><option>Male</option><option>Female</option><option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Department</label>
+<select id="regDept" class="form-select" required>
+<option value="">Select Department</option>
+<option>Computer Science</option><option>Software Engineering</option><option>Artificial Intelligence</option><option>Data Science</option><option>Business Administration</option><option>Electrical Engineering</option>
+</select>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Program</label>
+<select id="regProgram" class="form-select" required>
+<option value="">Select Program</option>
+<option>BSCS</option><option>BSSE</option><option>BSAI</option><option>BSDS</option><option>BBA</option><option>BSEE</option>
+</select>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Semester</label>
+<select id="regSemester" class="form-select" required>
+<option value="">Select Semester</option>
+<option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option>
+</select>
+</div>
+
+<div class="col-md-6 mb-3"><label class="form-label">Password</label><input id="regPassword" type="password" minlength="6" class="form-control" required></div>
+<div class="col-md-6 mb-3"><label class="form-label">Confirm Password</label><input id="regConfirm" type="password" minlength="6" class="form-control" required></div>
+<div class="col-12 mb-3"><label class="form-label">Address</label><textarea id="regAddress" class="form-control" required></textarea></div>
+
+</div>
+
+<button class="btn btn-primary w-100">Submit Application</button>
+
+<p class="text-center mt-3">Already registered? <a href="#" onclick="showPage('login')">Login</a></p>
+</form>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- LOGIN -->
+<section id="login" class="page">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-6">
+<div class="card p-4">
+
+<h2 class="section-title text-center">Login</h2>
+
+<form id="loginForm">
+<label class="form-label">Email</label>
+<input type="email" id="loginEmail" class="form-control mb-3" required>
+
+<label class="form-label">Password</label>
+<input type="password" id="loginPassword" class="form-control mb-3" required>
+
+<button class="btn btn-primary w-100">Login</button>
+</form>
+
+<hr>
+<p class="text-muted text-center mb-0">
+Admin Demo: admin@eduverse.edu.pk<br>
+Password: Admin123
+</p>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- STUDENT DASHBOARD -->
+<section id="dashboard" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Student Dashboard</h2>
+<div class="card p-4 mb-4"><h3 id="welcomeStudent"></h3><p>Student Portal</p></div>
+<div class="row g-4">
+
+<div class="col-md-4"><div class="stat"><i class="bi bi-person"></i><h4>Profile</h4><button class="btn btn-primary" onclick="showPage('profile')">Open</button></div></div>
+<div class="col-md-4"><div class="stat"><i class="bi bi-calendar-check"></i><h4>Attendance</h4><button class="btn btn-primary" onclick="showPage('attendance')">Open</button></div></div>
+<div class="col-md-4"><div class="stat"><i class="bi bi-award"></i><h4>Results</h4><button class="btn btn-primary" onclick="showPage('results')">Open</button></div></div>
+<div class="col-md-4"><div class="stat"><i class="bi bi-clock"></i><h4>Timetable</h4><button class="btn btn-primary" onclick="showPage('timetable')">Open</button></div></div>
+<div class="col-md-4"><div class="stat"><i class="bi bi-cash"></i><h4>Fees</h4><button class="btn btn-primary" onclick="showPage('fees')">Open</button></div></div>
+<div class="col-md-4"><div class="stat"><i class="bi bi-book"></i><h4>Library</h4><button class="btn btn-primary" onclick="showPage('library')">Open</button></div></div>
+<div class="col-md-4"><div class="stat"><i class="bi bi-megaphone"></i><h4>Notices</h4><button class="btn btn-primary" onclick="showPage('notices')">Open</button></div></div>
+
+</div>
+</div>
+</section>
+
+
+<!-- STUDENT PROFILE -->
+<section id="profile" class="page">
+<div class="container">
+<h2 class="section-title mb-4">My Profile</h2>
+<div class="card p-4">
+<form id="profileForm">
+<div class="row">
+<div class="col-md-6 mb-3"><label>Name</label><input id="profileName" class="form-control" required></div>
+<div class="col-md-6 mb-3"><label>Father</label><input id="profileFather" class="form-control"></div>
+<div class="col-md-6 mb-3"><label>Email</label><input id="profileEmail" class="form-control" readonly></div>
+<div class="col-md-6 mb-3"><label>Phone</label><input id="profilePhone" class="form-control"></div>
+<div class="col-md-6 mb-3"><label>DOB</label><input id="profileDOB" type="date" class="form-control"></div>
+<div class="col-md-6 mb-3"><label>Gender</label><input id="profileGender" class="form-control"></div>
+<div class="col-md-6 mb-3"><label>Department</label><input id="profileDept" class="form-control" readonly></div>
+<div class="col-md-6 mb-3"><label>Program</label><input id="profileProgram" class="form-control" readonly></div>
+<div class="col-md-6 mb-3"><label>Semester</label><input id="profileSemester" class="form-control" readonly></div>
+<div class="col-12 mb-3"><label>Address</label><textarea id="profileAddress" class="form-control"></textarea></div>
+</div>
+<button class="btn btn-primary">Update Profile</button>
+</form>
+</div>
+</div>
+</section>
+
+
+<!-- ATTENDANCE STUDENT -->
+<section id="attendance" class="page">
+<div class="container">
+<h2 class="section-title mb-4">My Attendance</h2>
+<div class="card p-4">
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead><tr><th>Subject</th><th>Present</th><th>Absent</th><th>Attendance</th></tr></thead>
+<tbody id="studentAttendance"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- RESULTS STUDENT -->
+<section id="results" class="page">
+<div class="container">
+<h2 class="section-title mb-4">My Results</h2>
+<div class="card p-4">
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead>
+<tbody id="studentResults"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- TIMETABLE -->
+<section id="timetable" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Timetable</h2>
+<div class="card p-4">
+<table class="table table-bordered text-center">
+<thead><tr><th>Day</th><th>9-10</th><th>10-11</th><th>11-12</th><th>12-1</th></tr></thead>
+<tbody>
+<tr><th>Monday</th><td>Web</td><td>Database</td><td>Math</td><td>Networking</td></tr>
+<tr><th>Tuesday</th><td>Programming</td><td>Web</td><td>Math</td><td>Database</td></tr>
+<tr><th>Wednesday</th><td>Networking</td><td>Programming</td><td>Web</td><td>Math</td></tr>
+<tr><th>Thursday</th><td>Database</td><td>Math</td><td>Programming</td><td>Networking</td></tr>
+<tr><th>Friday</th><td>Web</td><td>Networking</td><td>Database</td><td>Programming</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+
+<!-- FEES STUDENT -->
+<section id="fees" class="page">
+<div class="container">
+<h2 class="section-title mb-4">My Fees</h2>
+<div class="card p-4">
+<table class="table table-bordered">
+<thead><tr><th>Semester Fee</th><th>Paid</th><th>Remaining</th><th>Status</th></tr></thead>
+<tbody id="studentFees"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+
+<!-- LIBRARY -->
+<section id="library" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Library</h2>
+<div class="row g-4">
+<div class="col-md-4"><div class="card p-4"><h4>Books</h4><p>Academic books and resources.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Digital Library</h4><p>Digital academic resources.</p></div></div>
+<div class="col-md-4"><div class="card p-4"><h4>Study Area</h4><p>Quiet study space.</p></div></div>
+</div>
+</div>
+</section>
+
+
+<!-- STUDENT NOTICES -->
+<section id="notices" class="page">
+<div class="container">
+<h2 class="section-title mb-4">University Notices</h2>
+<div id="noticeList"></div>
+</div>
+</section>
+
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminDashboard" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Admin Dashboard</h2>
+<div class="row g-4">
+
+<div class="col-md-3"><div class="stat"><i class="bi bi-people"></i><h2 id="totalStudents">0</h2><p>Students</p></div></div>
+<div class="col-md-3"><div class="stat"><i class="bi bi-person-check"></i><h2 id="approvedStudents">0</h2><p>Approved</p></div></div>
+<div class="col-md-3"><div class="stat"><i class="bi bi-hourglass"></i><h2 id="pendingStudents">0</h2><p>Pending</p></div></div>
+<div class="col-md-3"><div class="stat"><i class="bi bi-megaphone"></i><h2 id="totalNotices">0</h2><p>Notices</p></div></div>
+
+</div>
+
+<div class="card p-4 mt-4">
+<h4>Administration</h4>
+<div class="row g-3">
+<div class="col-md-4"><button class="btn btn-primary w-100" onclick="showPage('adminStudents')">Students</button></div>
+<div class="col-md-4"><button class="btn btn-primary w-100" onclick="showPage('adminAdmissions')">Admissions</button></div>
+<div class="col-md-4"><button class="btn btn-primary w-100" onclick="showPage('adminAttendance')">Attendance</button></div>
+<div class="col-md-4"><button class="btn btn-primary w-100" onclick="showPage('adminResults')">Results</button></div>
+<div class="col-md-4"><button class="btn btn-primary w-100" onclick="showPage('adminFees')">Fees</button></div>
+<div class="col-md-4"><button class="btn btn-primary w-100" onclick="showPage('adminNotices')">Notices</button></div>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- ADMIN STUDENTS -->
+<section id="adminStudents" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Manage Students</h2>
+<div class="card p-3">
+<input id="studentSearch" class="form-control mb-3" placeholder="Search students by name or email..." oninput="renderStudents()">
+<div class="table-responsive">
+<table class="table table-bordered align-middle">
+<thead><tr><th>Name</th><th>Email</th><th>Program</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="adminStudentTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- ADMIN ADMISSIONS -->
+<section id="adminAdmissions" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Admission Applications</h2>
+<div class="card p-3">
+<div class="table-responsive">
+<table class="table table-bordered align-middle">
+<thead><tr><th>Name</th><th>Email</th><th>Program</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="admissionTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- ADMIN ATTENDANCE -->
+<section id="adminAttendance" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Manage Attendance</h2>
+<div class="card p-4">
+<form id="attendanceForm">
+<div class="row">
+<div class="col-md-4 mb-3">
+<label>Student</label>
+<select id="attStudent" class="form-select" required></select>
+</div>
+<div class="col-md-4 mb-3">
+<label>Subject</label>
+<input id="attSubject" class="form-control" placeholder="Subject name" required>
+</div>
+<div class="col-md-4 mb-3">
+<label>Status</label>
+<select id="attStatus" class="form-select" required>
+<option value="Present">Present</option>
+<option value="Absent">Absent</option>
+</select>
+</div>
+</div>
+<button class="btn btn-primary">Save Attendance</button>
+</form>
+</div>
+
+<div class="card p-3 mt-4">
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead><tr><th>Student</th><th>Subject</th><th>Present</th><th>Absent</th></tr></thead>
+<tbody id="adminAttendanceTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- ADMIN RESULTS -->
+<section id="adminResults" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Manage Results</h2>
+<div class="card p-4">
+<form id="resultForm">
+<div class="row">
+<div class="col-md-4 mb-3"><label>Student</label><select id="resStudent" class="form-select" required></select></div>
+<div class="col-md-4 mb-3"><label>Subject</label><input id="resSubject" class="form-control" required></div>
+<div class="col-md-4 mb-3"><label>Marks (0-100)</label><input id="resMarks" type="number" min="0" max="100" class="form-control" required></div>
+</div>
+<button class="btn btn-primary">Save Result</button>
+</form>
+</div>
+
+<div class="card p-3 mt-4">
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead><tr><th>Student</th><th>Subject</th><th>Marks</th><th>Grade</th><th>Action</th></tr></thead>
+<tbody id="adminResultsTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- ADMIN FEES -->
+<section id="adminFees" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Manage Student Fees</h2>
+<div class="card p-4">
+<form id="feeForm">
+<div class="row">
+<div class="col-md-4 mb-3"><label>Student</label><select id="feeStudent" class="form-select" required></select></div>
+<div class="col-md-4 mb-3"><label>Total Fee</label><input id="feeTotal" type="number" min="0" class="form-control" required></div>
+<div class="col-md-4 mb-3"><label>Paid Amount</label><input id="feePaid" type="number" min="0" class="form-control" required></div>
+</div>
+<button class="btn btn-primary">Update Fee</button>
+</form>
+</div>
+
+<div class="card p-3 mt-4">
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead><tr><th>Student</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th></tr></thead>
+<tbody id="adminFeesTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- ADMIN NOTICES -->
+<section id="adminNotices" class="page">
+<div class="container">
+<h2 class="section-title mb-4">Manage Notices</h2>
+<div class="card p-4">
+<form id="noticeForm">
+<label class="form-label">Notice Title</label>
+<input id="noticeTitle" class="form-control mb-3" required>
+<label class="form-label">Notice Details</label>
+<textarea id="noticeContent" class="form-control mb-3" rows="3" required></textarea>
+<button class="btn btn-primary">Publish Notice</button>
+</form>
+</div>
+
+<div class="card p-3 mt-4">
+<h4>Published Notices</h4>
+<div id="adminNoticeList"></div>
+</div>
+</div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-md-4"><h4>EduVerse University</h4><p>Education, Innovation and Excellence.</p></div>
+<div class="col-md-4"><h5>Quick Links</h5>
+<p><a href="#" onclick="showPage('home')">Home</a></p>
+<p><a href="#" onclick="showPage('admissions')">Admissions</a></p>
+<p><a href="#" onclick="showPage('departments')">Departments</a></p>
+<p><a href="#" onclick="showPage('contact')">Contact</a></p>
+</div>
+<div class="col-md-4"><h5>Contact</h5><p>Islamabad, Pakistan</p><p>info@eduverse.edu.pk</p><p>+92 300 1234567</p></div>
+</div>
+<hr>
+<p class="text-center mb-0">&copy; 2026 EduVerse University</p>
+</div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// ============================================
+// 1. LOCAL STORAGE HELPERS
+// ============================================
+
+function read(key, fallback = []) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function save(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+function users() {
+    return read("evUsers");
+}
+
+function currentUser() {
+    const email = localStorage.getItem("evSession");
+    return users().find(u => u.email === email) || null;
+}
+
+function attendanceRecords() {
+    return read("evAttendance");
+}
+
+function resultsRecords() {
+    return read("evResults");
+}
+
+function feesRecords() {
+    return read("evFees");
+}
+
+function noticesRecords() {
+    return read("evNotices");
+}
+
+
+// ============================================
+// 2. ADMIN ACCOUNT INITIALIZATION
+// ============================================
+
+function initialize() {
+
+    let list = users();
+
+    const adminEmail = "admin@eduverse.edu.pk";
+
+    if (!list.some(u => u.email === adminEmail)) {
+        list.push({
+            name: "University Admin",
+            email: adminEmail,
+            password: "Admin123",
+            role: "admin",
+            approved: true
+        });
+    }
+
+    save("evUsers", list);
+
+    updateNavigation();
+
+}
+
+initialize();
+
+
+// ============================================
+// 3. PAGE NAVIGATION
+// ============================================
+
+function showPage(id) {
+
+    const user = currentUser();
+
+    const adminPages = [
+        "adminDashboard", "adminStudents", "adminAdmissions",
+        "adminAttendance", "adminResults", "adminFees", "adminNotices"
+    ];
+
+    const studentPages = [
+        "dashboard", "profile", "attendance", "results",
+        "timetable", "fees", "library", "notices"
+    ];
+
+    if (adminPages.includes(id) && (!user || user.role !== "admin")) {
+        alert("Admin login is required.");
+        id = "login";
+    }
+
+    if (studentPages.includes(id) && (!user || user.role !== "student")) {
+        alert("Student login is required.");
+        id = "login";
+    }
+
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+
+    const target = document.getElementById(id);
+    if (target) target.classList.add("active");
+
+    window.scrollTo(0, 0);
+
+    const menu = document.getElementById("navbarMenu");
+    const collapse = bootstrap.Collapse.getInstance(menu);
+    if (collapse) collapse.hide();
+
+    if (id === "adminDashboard") renderAdminDashboard();
+    if (id === "adminStudents") renderStudents();
+    if (id === "adminAdmissions") renderAdmissions();
+    if (id === "adminAttendance") renderAdminAttendance();
+    if (id === "adminResults") renderAdminResults();
+    if (id === "adminFees") renderAdminFees();
+    if (id === "adminNotices") renderAdminNotices();
+
+    if (id === "dashboard") loadDashboard();
+    if (id === "profile") loadProfile();
+    if (id === "attendance") renderStudentAttendance();
+    if (id === "results") renderStudentResults();
+    if (id === "fees") renderStudentFees();
+    if (id === "notices") renderStudentNotices();
+
+}
+
+
+// ============================================
+// 4. STUDENT REGISTRATION
+// ============================================
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const password = document.getElementById("regPassword").value;
+    const confirm = document.getElementById("regConfirm").value;
+
+    if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let list = users();
+
+    if (list.some(u => u.email === email)) {
+        alert("This email is already registered.");
+        return;
+    }
+
+    const student = {
+        id: "EV" + Date.now(),
+        name: document.getElementById("regName").value.trim(),
+        father: document.getElementById("regFather").value.trim(),
+        email: email,
+        phone: document.getElementById("regPhone").value.trim(),
+        dob: document.getElementById("regDOB").value,
+        gender: document.getElementById("regGender").value,
+        department: document.getElementById("regDept").value,
+        program: document.getElementById("regProgram").value,
+        semester: document.getElementById("regSemester").value,
+        password: password,
+        address: document.getElementById("regAddress").value.trim(),
+        role: "student",
+        approved: false
+    };
+
+    list.push(student);
+    save("evUsers", list);
+
+    alert("Application submitted! Wait for admin approval before logging in.");
+
+    this.reset();
+    showPage("login");
+
+});
+
+
+// ============================================
+// 5. LOGIN
+// ============================================
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const user = users().find(u => u.email === email && u.password === password);
+
+    if (!user) {
+        alert("Incorrect email or password.");
+        return;
+    }
+
+    if (user.role === "student" && !user.approved) {
+        alert("Your admission has not been approved yet.");
+        return;
+    }
+
+    localStorage.setItem("evSession", user.email);
+
+    this.reset();
+
+    updateNavigation();
+
+    if (user.role === "admin") {
+        alert("Admin login successful!");
+        showPage("adminDashboard");
+    } else {
+        alert("Student login successful!");
+        showPage("dashboard");
+    }
+
+});
+
+
+// ============================================
+// 6. NAVIGATION STATUS
+// ============================================
+
+function updateNavigation() {
+
+    const user = currentUser();
+
+    document.getElementById("loginLink").classList.remove("d-none");
+    document.getElementById("registerLink").classList.remove("d-none");
+    document.getElementById("studentMenu").classList.add("d-none");
+    document.getElementById("adminMenu").classList.add("d-none");
+
+    if (user) {
+
+        document.getElementById("loginLink").classList.add("d-none");
+        document.getElementById("registerLink").classList.add("d-none");
+
+        if (user.role === "admin") {
+            document.getElementById("adminMenu").classList.remove("d-none");
+        }
+
+        if (user.role === "student") {
+            document.getElementById("studentMenu").classList.remove("d-none");
+            document.getElementById("studentMenuName").textContent = user.name;
+        }
+
+    }
+
+}
+
+
+// ============================================
+// 7. LOGOUT
+// ============================================
+
+function logout() {
+    localStorage.removeItem("evSession");
+    updateNavigation();
+    alert("Logged out successfully.");
+    showPage("home");
+}
+
+
+// ============================================
+// 8. ADMIN DASHBOARD
+// ============================================
+
+function renderAdminDashboard() {
+
+    const list = users().filter(u => u.role === "student");
+
+    document.getElementById("totalStudents").textContent = list.length;
+
+    document.getElementById("approvedStudents").textContent =
+        list.filter(u => u.approved).length;
+
+    document.getElementById("pendingStudents").textContent =
+        list.filter(u => !u.approved).length;
+
+    document.getElementById("totalNotices").textContent = noticesRecords().length;
+
+}
+
+
+// ============================================
+// 9. STUDENT MANAGEMENT
+// ============================================
+
+function renderStudents() {
+
+    const query = document.getElementById("studentSearch").value.toLowerCase();
+
+    const list = users().filter(u =>
+        u.role === "student" &&
+        (u.name.toLowerCase().includes(query) || u.email.toLowerCase().includes(query))
+    );
+
+    const tbody = document.getElementById("adminStudentTable");
+
+    tbody.innerHTML = "";
+
+    list.forEach(u => {
+
+        const tr = document.createElement("tr");
+
+        const name = document.createElement("td");
+        name.textContent = u.name;
+
+        const email = document.createElement("td");
+        email.textContent = u.email;
+
+        const program = document.createElement("td");
+        program.textContent = u.program;
+
+        const status = document.createElement("td");
+        status.textContent = u.approved ? "Approved" : "Pending";
+
+        const action = document.createElement("td");
+
+        const del = document.createElement("button");
+        del.className = "btn btn-danger btn-sm";
+        del.textContent = "Delete";
+        del.onclick = () => deleteStudent(u.email);
+
+        action.append(del);
+
+        tr.append(name, email, program, status, action);
+        tbody.append(tr);
+
+    });
+
+}
+
+function deleteStudent(email) {
+
+    if (!confirm("Delete this student permanently from this demo?")) return;
+
+    save("evUsers", users().filter(u => u.email !== email));
+
+    save("evAttendance", attendanceRecords().filter(a => a.email !== email));
+    save("evResults", resultsRecords().filter(r => r.email !== email));
+    save("evFees", feesRecords().filter(f => f.email !== email));
+
+    renderStudents();
+    renderAdminDashboard();
+
+    alert("Student deleted.");
+
+}
+
+
+// ============================================
+// 10. ADMISSION APPROVAL
+// ============================================
+
+function renderAdmissions() {
+
+    const list = users().filter(u => u.role === "student");
+
+    const tbody = document.getElementById("admissionTable");
+
+    tbody.innerHTML = "";
+
+    list.forEach(u => {
+
+        const tr = document.createElement("tr");
+
+        const name = document.createElement("td");
+        name.textContent = u.name;
+
+        const email = document.createElement("td");
+        email.textContent = u.email;
+
+        const program = document.createElement("td");
+        program.textContent = u.program;
+
+        const status = document.createElement("td");
+        status.textContent = u.approved ? "Approved" : "Pending";
+
+        const action = document.createElement("td");
+
+        if (!u.approved) {
+
+            const approve = document.createElement("button");
+            approve.className = "btn btn-success btn-sm me-2";
+            approve.textContent = "Approve";
+            approve.onclick = () => approveStudent(u.email);
+
+            const reject = document.createElement("button");
+            reject.className = "btn btn-danger btn-sm";
+            reject.textContent = "Reject";
+            reject.onclick = () => rejectStudent(u.email);
+
+            action.append(approve, reject);
+
+        } else {
+
+            const approved = document.createElement("span");
+            approved.className = "badge bg-success";
+            approved.textContent = "Approved";
+            action.append(approved);
+
+        }
+
+        tr.append(name, email, program, status, action);
+        tbody.append(tr);
+
+    });
+
+}
+
+function approveStudent(email) {
+
+    let list = users();
+    const student = list.find(u => u.email === email);
+
+    if (!student) return;
+
+    student.approved = true;
+
+    save("evUsers", list);
+
+    alert("Student admission approved!");
+
+    renderAdmissions();
+    renderAdminDashboard();
+
+}
+
+function rejectStudent(email) {
+
+    if (!confirm("Delete/reject this application?")) return;
+
+    save("evUsers", users().filter(u => u.email !== email));
+
+    alert("Application rejected.");
+
+    renderAdmissions();
+    renderAdminDashboard();
+
+}
+
+
+// ============================================
+// 11. ATTENDANCE MANAGEMENT
+// ============================================
+
+function fillStudentSelect(id) {
+
+    const select = document.getElementById(id);
+
+    const approved = users().filter(u => u.role === "student" && u.approved);
+
+    select.innerHTML = "";
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Select student";
+    select.append(placeholder);
+
+    approved.forEach(u => {
+
+        const option = document.createElement("option");
+        option.value = u.email;
+        option.textContent = u.name + " (" + u.email + ")";
+
+        select.append(option);
+
+    });
+
+}
+
+document.getElementById("attendanceForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("attStudent").value;
+    const subject = document.getElementById("attSubject").value.trim();
+    const status = document.getElementById("attStatus").value;
+
+    const records = attendanceRecords();
+
+    records.push({
+        email,
+        subject,
+        status,
+        date: new Date().toLocaleDateString()
+    });
+
+    save("evAttendance", records);
+
+    this.reset();
+
+    renderAdminAttendance();
+
+    alert("Attendance saved!");
+
+});
+
+function renderAdminAttendance() {
+
+    fillStudentSelect("attStudent");
+
+    const tbody = document.getElementById("adminAttendanceTable");
+
+    tbody.innerHTML = "";
+
+    attendanceRecords().forEach(a => {
+
+        const student = users().find(u => u.email === a.email);
+
+        const tr = document.createElement("tr");
+
+        const cells = [
+            student ? student.name : a.email,
+            a.subject,
+            a.status === "Present" ? "1" : "0",
+            a.status === "Absent" ? "1" : "0"
+        ];
+
+        cells.forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.append(td);
+        });
+
+        tbody.append(tr);
+
+    });
+
+}
+
+function renderStudentAttendance() {
+
+    const user = currentUser();
+
+    if (!user) return;
+
+    const records = attendanceRecords().filter(a => a.email === user.email);
+
+    const subjects = {};
+
+    records.forEach(a => {
+
+        if (!subjects[a.subject]) {
+            subjects[a.subject] = { present: 0, absent: 0 };
+        }
+
+        if (a.status === "Present") subjects[a.subject].present++;
+        if (a.status === "Absent") subjects[a.subject].absent++;
+
+    });
+
+    const tbody = document.getElementById("studentAttendance");
+
+    tbody.innerHTML = "";
+
+    Object.keys(subjects).forEach(subject => {
+
+        const d = subjects[subject];
+        const total = d.present + d.absent;
+        const percent = total ? Math.round(d.present / total * 100) : 0;
+
+        const tr = document.createElement("tr");
+
+        [subject, d.present, d.absent, percent + "%"].forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.append(td);
+        });
+
+        tbody.append(tr);
+
+    });
+
+    if (!records.length) {
+        tbody.innerHTML = "<tr><td colspan='4'>No attendance records yet.</td></tr>";
+    }
+
+}
+
+
+// ============================================
+// 12. RESULTS MANAGEMENT
+// ============================================
+
+function grade(marks) {
+    if (marks >= 90) return "A+";
+    if (marks >= 85) return "A";
+    if (marks >= 80) return "A-";
+    if (marks >= 75) return "B+";
+    if (marks >= 70) return "B";
+    if (marks >= 65) return "B-";
+    if (marks >= 60) return "C";
+    if (marks >= 50) return "D";
+    return "F";
+}
+
+document.getElementById("resultForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("resStudent").value;
+    const subject = document.getElementById("resSubject").value.trim();
+    const marks = Number(document.getElementById("resMarks").value);
+
+    if (marks < 0 || marks > 100) {
+        alert("Marks must be between 0 and 100.");
+        return;
+    }
+
+    let records = resultsRecords();
+
+    const existing = records.findIndex(r =>
+        r.email === email && r.subject.toLowerCase() === subject.toLowerCase()
+    );
+
+    const item = {
+        email,
+        subject,
+        marks,
+        grade: grade(marks)
+    };
+
+    if (existing !== -1) {
+        records[existing] = item;
+    } else {
+        records.push(item);
+    }
+
+    save("evResults", records);
+
+    this.reset();
+
+    renderAdminResults();
+
+    alert("Result saved!");
+
+});
+
+function renderAdminResults() {
+
+    fillStudentSelect("resStudent");
+
+    const tbody = document.getElementById("adminResultsTable");
+
+    tbody.innerHTML = "";
+
+    resultsRecords().forEach(r => {
+
+        const student = users().find(u => u.email === r.email);
+
+        const tr = document.createElement("tr");
+
+        const values = [
+            student ? student.name : r.email,
+            r.subject,
+            r.marks,
+            grade(r.marks)
+        ];
+
+        values.forEach(v => {
+            const td = document.createElement("td");
+            td.textContent = v;
+            tr.append(td);
+        });
+
+        const td = document.createElement("td");
+
+        const del = document.createElement("button");
+        del.className = "btn btn-danger btn-sm";
+        del.textContent = "Delete";
+        del.onclick = () => deleteResult(r.email, r.subject);
+
+        td.append(del);
+        tr.append(td);
+
+        tbody.append(tr);
+
+    });
+
+}
+
+function deleteResult(email, subject) {
+
+    if (!confirm("Delete this result?")) return;
+
+    save("evResults", resultsRecords().filter(r =>
+        !(r.email === email && r.subject === subject)
+    ));
+
+    renderAdminResults();
+
+}
+
+function renderStudentResults() {
+
+    const user = currentUser();
+
+    if (!user) return;
+
+    const list = resultsRecords().filter(r => r.email === user.email);
+
+    const tbody = document.getElementById("studentResults");
+
+    tbody.innerHTML = "";
+
+    list.forEach(r => {
+
+        const tr = document.createElement("tr");
+
+        [r.subject, r.marks, grade(r.marks)].forEach(v => {
+            const td = document.createElement("td");
+            td.textContent = v;
+            tr.append(td);
+        });
+
+        tbody.append(tr);
+
+    });
+
+    if (!list.length) {
+        tbody.innerHTML = "<tr><td colspan='3'>No results available.</td></tr>";
+    }
+
+}
+
+
+// ============================================
+// 13. FEES MANAGEMENT
+// ============================================
+
+document.getElementById("feeForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("feeStudent").value;
+    const total = Number(document.getElementById("feeTotal").value);
+    const paid = Number(document.getElementById("feePaid").value);
+
+    if (total < 0 || paid < 0 || paid > total) {
+        alert("Please enter valid fee amounts. Paid amount cannot exceed total.");
+        return;
+    }
+
+    let records = feesRecords();
+
+    const index = records.findIndex(f => f.email === email);
+
+    const item = { email, total, paid };
+
+    if (index !== -1) records[index] = item;
+    else records.push(item);
+
+    save("evFees", records);
+
+    this.reset();
+
+    renderAdminFees();
+
+    alert("Fee information updated!");
+
+});
+
+function renderAdminFees() {
+
+    fillStudentSelect("feeStudent");
+
+    const tbody = document.getElementById("adminFeesTable");
+
+    tbody.innerHTML = "";
+
+    feesRecords().forEach(f => {
+
+        const student = users().find(u => u.email === f.email);
+
+        const tr = document.createElement("tr");
+
+        const remaining = f.total - f.paid;
+
+        const values = [
+            student ? student.name : f.email,
+            f.total,
+            f.paid,
+            remaining,
+            remaining === 0 ? "Paid" : "Pending"
+        ];
+
+        values.forEach(v => {
+            const td = document.createElement("td");
+            td.textContent = v;
+            tr.append(td);
+        });
+
+        tbody.append(tr);
+
+    });
+
+}
+
+function renderStudentFees() {
+
+    const user = currentUser();
+
+    if (!user) return;
+
+    const record = feesRecords().find(f => f.email === user.email);
+
+    const tbody = document.getElementById("studentFees");
+
+    tbody.innerHTML = "";
+
+    if (!record) {
+        tbody.innerHTML = "<tr><td colspan='4'>Fee information not yet added.</td></tr>";
+        return;
+    }
+
+    const remaining = record.total - record.paid;
+
+    const tr = document.createElement("tr");
+
+    [record.total, record.paid, remaining, remaining === 0 ? "Paid" : "Pending"].forEach(v => {
+        const td = document.createElement("td");
+        td.textContent = v;
+        tr.append(td);
+    });
+
+    tbody.append(tr);
+
+}
+
+
+// ============================================
+// 14. NOTICE MANAGEMENT
+// ============================================
+
+document.getElementById("noticeForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const title = document.getElementById("noticeTitle").value.trim();
+    const content = document.getElementById("noticeContent").value.trim();
+
+    const notices = noticesRecords();
+
+    notices.unshift({
+        id: Date.now(),
+        title,
+        content,
+        date: new Date().toLocaleDateString()
+    });
+
+    save("evNotices", notices);
+
+    this.reset();
+
+    renderAdminNotices();
+
+    alert("Notice published!");
+
+});
+
+function renderAdminNotices() {
+
+    const box = document.getElementById("adminNoticeList");
+
+    box.innerHTML = "";
+
+    noticesRecords().forEach(n => {
+
+        const card = document.createElement("div");
+        card.className = "card p-3 mb-3";
+
+        const title = document.createElement("h5");
+        title.textContent = n.title;
+
+        const content = document.createElement("p");
+        content.textContent = n.content;
+
+        const date = document.createElement("small");
+        date.textContent = n.date;
+
+        const del = document.createElement("button");
+        del.className = "btn btn-danger btn-sm mt-2";
+        del.textContent = "Delete Notice";
+        del.onclick = () => deleteNotice(n.id);
+
+        card.append(title, content, date, del);
+
+        box.append(card);
+
+    });
+
+}
+
+function deleteNotice(id) {
+
+    if (!confirm("Delete this notice?")) return;
+
+    save("evNotices", noticesRecords().filter(n => n.id !== id));
+
+    renderAdminNotices();
+    renderAdminDashboard();
+
+}
+
+function renderStudentNotices() {
+
+    const box = document.getElementById("noticeList");
+
+    box.innerHTML = "";
+
+    noticesRecords().forEach(n => {
+
+        const card = document.createElement("div");
+        card.className = "card p-4 mb-3";
+
+        const title = document.createElement("h4");
+        title.textContent = n.title;
+
+        const content = document.createElement("p");
+        content.textContent = n.content;
+
+        const date = document.createElement("small");
+        date.textContent = n.date;
+
+        card.append(title, content, date);
+
+        box.append(card);
+
+    });
+
+    if (!noticesRecords().length) {
+        box.textContent = "No notices published.";
+    }
+
+}
+
+
+// ============================================
+// 15. PROFILE
+// ============================================
+
+function loadProfile() {
+
+    const user = currentUser();
+
+    if (!user) return;
+
+    document.getElementById("profileName").value = user.name || "";
+    document.getElementById("profileFather").value = user.father || "";
+    document.getElementById("profileEmail").value = user.email || "";
+    document.getElementById("profilePhone").value = user.phone || "";
+    document.getElementById("profileDOB").value = user.dob || "";
+    document.getElementById("profileGender").value = user.gender || "";
+    document.getElementById("profileDept").value = user.department || "";
+    document.getElementById("profileProgram").value = user.program || "";
+    document.getElementById("profileSemester").value = user.semester || "";
+    document.getElementById("profileAddress").value = user.address || "";
+
+}
+
+document.getElementById("profileForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let list = users();
+
+    const email = localStorage.getItem("evSession");
+
+    const user = list.find(u => u.email === email);
+
+    if (!user) return;
+
+    user.name = document.getElementById("profileName").value.trim();
+    user.father = document.getElementById("profileFather").value.trim();
+    user.phone = document.getElementById("profilePhone").value.trim();
+    user.dob = document.getElementById("profileDOB").value;
+    user.gender = document.getElementById("profileGender").value;
+    user.address = document.getElementById("profileAddress").value.trim();
+
+    save("evUsers", list);
+
+    updateNavigation();
+
+    alert("Profile updated!");
+
+});
+
+
+// ============================================
+// 16. DASHBOARD
+// ============================================
+
+function loadDashboard() {
+
+    const user = currentUser();
+
+    if (!user) return;
+
+    document.getElementById("welcomeStudent").textContent =
+        "Welcome, " + user.name + "!";
+
+}
+
+
+// ============================================
+// 17. CONTACT FORM
+// ============================================
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    alert("Message submitted in this demo.");
+
+    this.reset();
+
+});
+
+
+// ============================================
+// 18. INITIAL NAVIGATION
+// ============================================
+
+updateNavigation();
+
+</script>
+
 </body>
 </html>
